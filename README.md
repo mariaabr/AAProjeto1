@@ -88,3 +88,5 @@ To test this project it is need to **install** the **requirements.txt** file.
 - https://youtu.be/Lg2t1xY6Cbo?si=h7wjd1BNNF5szuTl
 - https://youtu.be/wilfM_GNjhA?si=13vKtKl30k1V_QAw
 - https://ajc.maths.uq.edu.au/pdf/48/ajc_v48_p175.pdf
+
+- https://www.enjoyalgorithms.com/blog/find-all-combinations-of-k-numbers
