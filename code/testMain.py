@@ -20,7 +20,9 @@ class Main:
             self.graph_manager.show_graph(G)
         
         domination_calc = DominationSetCalc()
-        result = domination_calc.exhaustiveSearch(G)
+        # result = domination_calc.exhaustiveSearch(G)
+
+        result = domination_calc.greedyHeuristic(G, 0.125)
         
         return result
 
