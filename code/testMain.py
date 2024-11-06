@@ -20,11 +20,10 @@ class Main:
             self.graph_manager.show_graph(G)
         
         domination_calc = DominationSetCalc()
-        # result = domination_calc.exhaustiveSearch(G)
-
-        result = domination_calc.greedyHeuristic(G, 0.125)
+        resultES = domination_calc.exhaustiveSearch(G, 0.125)
+        resultGH = domination_calc.greedyHeuristic(G, 0.125)
         
-        return result
+        return resultES, resultGH
 
 if __name__ == "__main__":
     logging.basicConfig(format='%(asctime)s - %(message)s', level=logging.INFO)
@@ -37,6 +36,7 @@ if __name__ == "__main__":
 
     main_program = Main(graph_manager, show_graph)
 
-    resultado = main_program.run(numNodes, probability)
+    resultES, resultGH = main_program.run(numNodes, probability)
     
-    print("Resultado da pesquisa exaustiva:", resultado)
+    print("Result exhaustive search:", resultES)
+    print("Result greedy heuristic:", resultGH)

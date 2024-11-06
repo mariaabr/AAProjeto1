@@ -22,16 +22,13 @@ class GraphManager:
 		self.GRAPH_DIRECTORY = 'graphs/'
 		self.SEED = 107658
 		
-		# if not os.path.exists(self.GRAPH_DIRECTORY):
-		# 	os.mkdir(self.GRAPH_DIRECTORY)
-		
 		# grid behind > better plot view
 		plt.rc('axes', axisbelow=True)
 
 	def generate(self, num_nodes, edge_percent):
 		"""
-		Generates a random undirected graph, similarly to an Erdős-Rényi 
-		graph, but enforcing that the resulting graph is conneted
+		Generates a random undirected graph with a specific number of nodes and a
+		specific edge percentage according to the max number of edges for n nodes.
 		"""
 		assert num_nodes > 4, "Can only generate graphs that have more than 4 nodes"
 		
@@ -56,46 +53,11 @@ class GraphManager:
 
 		G.add_edges_from(selected_edges)
 
-		# if edge_prob <= 0:
-		# 	return G
-		
-		# if edge_prob >= 1:
-		# 	return nx.complete_graph(G.nodes(), create_using=G)
-		# for _, node_edges in groupby(all_possible_edges, key=lambda x: x[0]):
-		# 	node_edges = list(node_edges)
-		# 	random_edge = choice(node_edges)
-		# 	G.add_edge(*random_edge)
-		# 	for e in node_edges:
-		# 		if random() < edge_prob:
-		# 			G.add_edge(*e)
-
-		# if int_positions:
-		# 	node_positions = nx.spring_layout(G, k=2, scale=4, center=(5,5), seed=self.SEED)
-		# 	positions = { node: (int(pos[0]), int(pos[1])) for node, pos in node_positions.items() }
-
-		# 	all_possible_coords = [x for x in product((1,2,3,4,5,6,7,8,9), repeat=2) if x not in positions.values()]
-		# 	for n1 in sorted(positions.keys()):
-		# 		for n2 in sorted(positions.keys()):
-		# 			if n1 != n2 and positions[n1] == positions[n2]:
-		# 				rand_index = randint(0, len(all_possible_coords)-1)
-		# 				new_pos = all_possible_coords[rand_index]
-		# 				del all_possible_coords[rand_index]
-		# 				positions[n2] = new_pos
-		# else:
-		# 	# this will generate positins from -1 to 1
-		# 	# with each position as a float
-		# 	# this is only used for testing purposes of very large graphs
-		# 	# which will allow nodes on very close positions
-		# 	positions = { node: (pos[0], pos[1]) for node, pos\
-		# 		in nx.spring_layout(G, k=2, seed=self.SEED).items() }
-
 		node_positions = nx.spring_layout(G, k=2, scale=4, center=(5,5), seed=self.SEED)
 		positions = { node: (int(pos[0]), int(pos[1])) for node, pos in node_positions.items() } #define node positions
 		nx.set_node_attributes(G, positions, 'pos')
 
-		# undirected because for the given problem edges directions do not matter
-		# if the graphs are directed, the chromatic index will still
-		# be calculated but as if each edge represents two edges, one for each direction
+		# undirected graphs for the given problem
 		G = nx.to_undirected(G)
 
 		logging.info(f"Generated Connected Graph with {num_nodes} vertices and {nx.number_of_edges(G)} edges") # , probability of edges {edge_prob}")
@@ -103,8 +65,7 @@ class GraphManager:
 		self.save_graph(G, edge_percent)
 
 		adj_matrix = nx.to_numpy_array(G, dtype = int)
-		print('Adjacency Matrix:', adj_matrix)
-		# nx.write_gml(adj_matrix, f"{self.GRAPH_DIRECTORY}AdjacencyMatrixGraph_{num_nodes}_percent_{int(edge_percent * 100)}.txt")
+		# print('Adjacency Matrix:', adj_matrix)
 		with open (f"{self.GRAPH_DIRECTORY}AdjacencyMatrixGraph_{num_nodes}_percent_{int(edge_percent * 100)}.txt", 'w') as f:
 			f.write(str(adj_matrix))
 	
@@ -112,11 +73,11 @@ class GraphManager:
 
 
 	def show_graph(self, G):
-		#edge_positions = nx.get_edge_attributes(G, 'pos')
+		"""
+		Show the graph G created using plot.
+		"""
+
 		node_positions = nx.get_node_attributes(G, 'pos')
-		# node_colors = nx.get_node_attributes(G, 'color').values()
-		# if not node_colors:
-		# 	node_colors = 'b'
 
 		fig, ax = plt.subplots()
 		fig.set_size_inches(8.5, 8.5)
@@ -138,12 +99,15 @@ class GraphManager:
 
 
 	def save_graph(self, G, p, strategy=None):
+		"""
+		Saves the graph in a file stored in folder graphs, saves a figure of the graph
+		and information about each node and its position.
+		The name of the file says the number of vertices and the percent of edges it was according to the max.
+		"""
+
 		num_nodes = G.number_of_nodes()
 
 		node_positions = nx.get_node_attributes(G, 'pos')
-		# node_colors = nx.get_node_attributes(G, 'color').values()
-		# if not node_colors:
-		# 	node_colors = 'g'
 
 		fig, ax = plt.subplots()
 		fig.set_size_inches(8.5, 8.5)
@@ -171,14 +135,16 @@ class GraphManager:
 			logging.info(f"Didn't save a graph with this number of nodes and percentage of edges")
 			logging.info(f"Error: {e}")
 			
-		# else:
-		# 	plt.savefig(f"{self.COLORED_GRAPH_DIRECTORY}{strategy}_Colored_Graph_{num_nodes}.png", bbox_inches='tight')
-			
 		plt.clf()
 		plt.cla()
 		plt.close()
 
 	def load_graph(self, num_nodes, edges_percent):
+		"""
+		Loads a specific graph with n nodes and p edges percent
+		from the folder graphs.
+		"""
+
 		try:
 			logging.info(f"Retrieving graph from saved files")
 			G = nx.read_gml(f"{self.GRAPH_DIRECTORY}Graph_{num_nodes}.txt")
