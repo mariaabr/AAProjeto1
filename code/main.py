@@ -44,7 +44,7 @@ if __name__ == "__main__":
     # numNodes = 13
     # edgesProbability = 0.5
 
-    numNodes = ( 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27, 30)
+    numNodes = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27)
     edgesProbability = [0.125, 0.25, 0.5, 0.75] # max number of edges has probability 1
     kProbability = [0.125, 0.25, 0.5, 0.75]
     show_graph = False # no need when we have a automatized main because we need to close the plot show so the program can continue
@@ -83,7 +83,7 @@ if __name__ == "__main__":
                 # print("Result exhaustive search:", binaryES, solutionES, basicOperationsES, solutionsTestedES, solutionsFoundES, endES)
                 # print("Result greedy heuristic:", binaryGH, solutionGH, basicOperationsGH, solutionsTestedGH, endGH)
 
-                if len(solutionES) > 4:
+                if len(solutionES) > 1:
                     print(f"{nodes:<20}{edgeProb:<18}{kProb:<15}{k:<5}{binaryES:<15}{'too many solutions found':<45}{basicOperationsES:<35}{solutionsTestedES:<32}{solutionsFoundES:<32}{endES:<20}{binaryGH:<15}{str(solutionGH):<19}{basicOperationsGH:<35}{solutionsTestedGH:<32}{endGH:<20}")
                 else:
                     print(f"{nodes:<20}{edgeProb:<18}{kProb:<15}{k:<5}{binaryES:<15}{str(solutionES):<45}{basicOperationsES:<35}{solutionsTestedES:<32}{solutionsFoundES:<32}{endES:<20}{binaryGH:<15}{str(solutionGH):<19}{basicOperationsGH:<35}{solutionsTestedGH:<32}{endGH:<20}")
@@ -95,7 +95,7 @@ if __name__ == "__main__":
                     kProb, 
                     k, 
                     binaryES, 
-                    str(solutionES), 
+                    # str(solutionES), 
                     basicOperationsES, 
                     solutionsTestedES, 
                     solutionsFoundES, 

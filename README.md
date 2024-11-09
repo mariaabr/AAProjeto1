@@ -1,5 +1,5 @@
 # Advanced Algorithms Project 1
-### Domination set of size k
+### Dominating set of size k
 
 **Maria Rafaela Abrunhosa 107658**
 
@@ -31,24 +31,24 @@ To do this, it was used the Python's NetworkX package.
 
 Each graph might be represented by its **adjacency matrix** (or incidence matrix).
 
-### Problem to be resolved in this project - Decision problem number 4 > Domination set of size k
+### Problem to be resolved in this project - Decision problem number 4 > Dominating set of size k
 
-Given a **graph G** and a **size k** to a domination set D, it is necessary to have as a **result** of the problem a **domination set of G of size k**.
+Given a **graph G** and a **size k** to a dominating set D, it is necessary to have as a **result** of the problem a **dominating set of G of size k**.
 
 **Context and definitions**
 For a given undirected grah G(V, E), with **n vertices** and **m edges**, does G have a **dominating set with k vertices**?
-A **dominationg set of G** is a subset D of vertices, such that every vertex not in D is adjacent to, at least, one vertex in D.
+A **dominating set of G** is a subset D of vertices, such that every vertex not in D is adjacent to, at least, one vertex in D.
 
-A vertex is said to **dominate** itself and each of its neighbors, which means all its adjacent vertices. So, witslides of classesh a domination set D, every vertex of G is dominated by some vertex in D.
+A vertex is said to **dominate** itself and each of its neighbors, which means all its adjacent vertices. So, witslides of classesh a dominating set D, every vertex of G is dominated by some vertex in D.
 
 Given:
 - a simple graph G with n vertices and m edges
-- size k for a domination set
+- size k for a dominating set
 - a subset of vertices of G of size k, subset D
 
 Then we can create another subset S = G\{D}, which creates a subset with all the vertices of G that are not in D.
-That means that **D is a domination set** if **all vertices of S are adjacent** to, at least, **one** of the **vertices in D**.
-The domination D dominates all the vertices in G. We can also conclude that G is a domination set but it is not the best solution.
+That means that **D is a dominating set** if **all vertices of S are adjacent** to, at least, **one** of the **vertices in D**.
+The dominating D dominates all the vertices in G. We can also conclude that G is a dominating set but it is not the best solution.
 
 The **cardinality** of a set is equal to the **number of vertices** that are in the **set**.
 The **degree** of a vertex is the **number of adjacent vertices** it has.
@@ -62,8 +62,8 @@ In an exhaustive search the aim is to test all possible ways of solving a proble
 Given a graph G and a size k for D:
 
 1. Create all **possible combinations** of **size k** of vertices of G to form a set D.
-2. **Verify** if the set **D** is a **domination** set of G. This verification can be easy by using the set S = G\{D} to check the adjacencies.
-3. Store all the possible domination sets D.
+2. **Verify** if the set **D** is a **dominating** set of G. This verification can be easy by using the set S = G\{D} to check the adjacencies.
+3. Store all the possible dominating sets D.
 4. **Choose** the **best solution** or one of the bests.
 
 ### Greedy Heuristic
@@ -75,10 +75,10 @@ Given a graph G and a size k for D:
 
 1. **Evaluate** the **vertex degrees**.
 2. **Pick** the vertex with **higher degree** until the set **D reaches** the **size k**.
-3. **Verify** if the set **D** is a **domination** set of G.
+3. **Verify** if the set **D** is a **dominating** set of G.
     - If **YES**, we have found a solution.
     - If **NOT**, we need to change the last vertices added.
-4. Maybe, we might need to use the adjacency matrix to choose not only the higher degree vertex but one that covers the last adjacent vertices so D becomes a domination set.
+4. Maybe, we might need to use the adjacency matrix to choose not only the higher degree vertex but one that covers the last adjacent vertices so D becomes a dominating set.
 
 ### Test the project
 To test this project it is need to **install** the **requirements.txt** file.
