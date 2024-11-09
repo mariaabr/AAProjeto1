@@ -44,7 +44,7 @@ if __name__ == "__main__":
     # numNodes = 13
     # edgesProbability = 0.5
 
-    numNodes = ( 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27) #, 30
+    numNodes = ( 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27, 30)
     edgesProbability = [0.125, 0.25, 0.5, 0.75] # max number of edges has probability 1
     kProbability = [0.125, 0.25, 0.5, 0.75]
     show_graph = False # no need when we have a automatized main because we need to close the plot show so the program can continue
@@ -127,7 +127,7 @@ if __name__ == "__main__":
     csvFilepath = os.path.join('csv', 'dominationSetExperimentalAnalysis.csv')
     with open(csvFilepath, 'w', newline='') as csvfile:
         writer = csv.writer(csvfile)
-        writer.writerow(['Number of vertices', 'Edges Probability', 'k Probability', 'k', 'Solution ES', 'Solution(s) returned', 'Number of basic operations ES', 'Number of solutions tested ES', 'Number of solutions found ES', 'Execution time ES', 'Solution GH', 'Solution returned', 'Number of basic operations GH', 'Number of solutions tested GH', 'Execution time GH', 'Total instances tested', 'Correct answers', 'Precision'])
+        writer.writerow(['Number of vertices', 'Edges Probability', 'k Probability', 'k', 'Solution ES', 'Solution(s) returned', 'Number of basic operations ES', 'Number of solutions tested ES', 'Number of solutions found ES', 'Execution time ES', 'Solution GH', 'Solution returned', 'Number of basic operations GH', 'Number of solutions tested GH', 'Execution time GH'])
         writer.writerows(results)
 
     print("\nResults stored in dominatingSetExperimentalAnalysis.csv")
