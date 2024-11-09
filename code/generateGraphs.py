@@ -34,9 +34,9 @@ class GraphManager:
 		
 		int_positions = True
 		if num_nodes > 1000000:
-			logging.info("Positions for graphs that have more than 1000000 nodes are "
-		 		"random since with 2D integer coordinates from 1 to 1000, "
-				"it can only fit 1000000 nodes in the coordinates grid")
+			# logging.info("Positions for graphs that have more than 1000000 nodes are "
+		 		# "random since with 2D integer coordinates from 1 to 1000, "
+				# "it can only fit 1000000 nodes in the coordinates grid")
 			int_positions = False
 
 		seed(self.SEED)
@@ -60,7 +60,7 @@ class GraphManager:
 		# undirected graphs for the given problem
 		G = nx.to_undirected(G)
 
-		logging.info(f"Generated Connected Graph with {num_nodes} vertices and {nx.number_of_edges(G)} edges") # , probability of edges {edge_prob}")
+		# logging.info(f"Generated Connected Graph with {num_nodes} vertices and {nx.number_of_edges(G)} edges") # , probability of edges {edge_prob}")
 
 		self.save_graph(G, edge_percent)
 
@@ -123,7 +123,7 @@ class GraphManager:
 			ax.tick_params(left=True, bottom=True, labelleft=True, labelbottom=True)
 			plt.grid()
 		
-		logging.info("Saving graph to file")
+		# logging.info("Saving graph to file")
 
 		# if not strategy:
 		percent_str = f"{int(p * 100)}" if p is not None else ""
@@ -146,10 +146,10 @@ class GraphManager:
 		"""
 
 		try:
-			logging.info(f"Retrieving graph from saved files")
+			# logging.info(f"Retrieving graph from saved files")
 			G = nx.read_gml(f"{self.GRAPH_DIRECTORY}Graph_{num_nodes}.txt")
 			nodes_to_int = {n:int(n) for n in G.nodes()}
 			return nx.relabel_nodes(G, nodes_to_int, copy=True)
 		except FileNotFoundError:
-			logging.info(f"Didn't found a graph saved with this number of nodes, generating one instead")
+			# logging.info(f"Didn't found a graph saved with this number of nodes, generating one instead")
 			return self.generate(num_nodes, edges_percent)
