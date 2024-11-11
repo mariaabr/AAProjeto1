@@ -150,10 +150,10 @@ class DominationSetCalc:
         """
 		In the case of the greedy heuristic, if it doesn't find any solution for a domination set of size k,
         we give it one more chance of finding it.
-        Removes the last node of the given combination (in theory, it has a lower degree) and tries another one.
+        Removes the last node of the given combination (in theory, it has a lower degree) and try another one.
         The new node is tested, for all nodes of undominated nodes we choose the one
         that has more coverage over the others in the set of undominated nodes.
-        Coverage means that a node is adjacent to more nodes that the others.
+        Coverage means that a node is adjacent to more nodes than the others.
 		"""
         
         basicOperations = 0
@@ -186,7 +186,7 @@ class DominationSetCalc:
     # exhaustive search algorithm
     def exhaustiveSearch(self, G, k):
         """
-		Executes an exhaustive search check if there is a domination
+		Executes an exhaustive search to check if there is a domination
         set of size k for a given graph G with n nodes.
         Creates and verify all possible combinations of nodes that have size k.
 		"""

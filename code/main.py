@@ -23,7 +23,7 @@ class Main:
         
         dominationCalc = DominationSetCalc()
         
-        nodes = set(G.nodes()) # list of the nodes of the graph G
+        nodes = set(G.nodes()) # list the nodes of the graph G
         k = round(len(nodes)*kProb)
 
         startES = time.time() # calculate execution time
@@ -44,7 +44,8 @@ if __name__ == "__main__":
     # numNodes = 13
     # edgesProbability = 0.5
 
-    numNodes = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27)
+    numNodesES = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27)
+    numNodesGH = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27, 30, 40, 50, 75, 85, 100)
     edgesProbability = [0.125, 0.25, 0.5, 0.75] # max number of edges has probability 1
     kProbability = [0.125, 0.25, 0.5, 0.75]
     show_graph = False # no need when we have a automatized main because we need to close the plot show so the program can continue

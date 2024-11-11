@@ -14,7 +14,7 @@ Deadline -> 12th of november
     - the number of solutions/configurations tested (3)
     - the precision of the greedy heuristic used, with the performance ratio Ra (4)
 4. Compare the results of the experimental and the formal analysis.
-5. DEtermine the largest graph that can be processed by the computer, without taking to much time (how much is to much time?).
+5. Determine the largest graph that can be processed by the computer, without taking to much time (how much is to much time?).
 6. Estimeate the execution time that would be required by much larger problem instances.
 7. Write a report (8 pages, maximum).
 
@@ -33,9 +33,10 @@ Each graph might be represented by its **adjacency matrix** (or incidence matrix
 
 ### Problem to be resolved in this project - Decision problem number 4 > Dominating set of size k
 
-Given a **graph G** and a **size k** to a dominating set D, it is necessary to have as a **result** of the problem a **dominating set of G of size k**.
+Given a **graph G** and a **size k** to a dominating set D, it is necessary to have as a **result** of the problem a solution that says if exists a **dominating set of G of size k**.
 
 **Context and definitions**
+
 For a given undirected grah G(V, E), with **n vertices** and **m edges**, does G have a **dominating set with k vertices**?
 A **dominating set of G** is a subset D of vertices, such that every vertex not in D is adjacent to, at least, one vertex in D.
 

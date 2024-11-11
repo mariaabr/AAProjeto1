@@ -72,33 +72,7 @@ class GraphManager:
 		return G
 
 
-	def show_graph(self, G):
-		"""
-		Show the graph G created using plot.
-		"""
-
-		node_positions = nx.get_node_attributes(G, 'pos')
-
-		fig, ax = plt.subplots()
-		fig.set_size_inches(8.5, 8.5)
-
-		nx.draw(G, node_positions, node_color='b',\
-			with_labels=True, font_weight='bold', ax=ax,\
-			node_size=400, font_size=8)
-
-		if type(node_positions[0][0]) == int:
-			plt.axis('on')
-			plt.xticks([1,2,3,4,5,6,7,8,9])
-			plt.yticks([1,2,3,4,5,6,7,8,9])
-			ax.tick_params(left=True, bottom=True, labelleft=True, labelbottom=True)
-			plt.grid()
-		plt.show()
-		plt.clf()
-		plt.cla()
-		plt.close()
-
-
-	def save_graph(self, G, p, strategy=None):
+	def save_graph(self, G, p):
 		"""
 		Saves the graph in a file stored in folder graphs, saves a figure of the graph
 		and information about each node and its position.
@@ -125,7 +99,6 @@ class GraphManager:
 		
 		# logging.info("Saving graph to file")
 
-		# if not strategy:
 		percent_str = f"{int(p * 100)}" if p is not None else ""
 
 		try:
@@ -139,6 +112,31 @@ class GraphManager:
 		plt.cla()
 		plt.close()
 
+	def show_graph(self, G):
+		"""
+		Show the graph G created using plot.
+		"""
+
+		node_positions = nx.get_node_attributes(G, 'pos')
+
+		fig, ax = plt.subplots()
+		fig.set_size_inches(8.5, 8.5)
+
+		nx.draw(G, node_positions, node_color='b',\
+			with_labels=True, font_weight='bold', ax=ax,\
+			node_size=400, font_size=8)
+
+		if type(node_positions[0][0]) == int:
+			plt.axis('on')
+			plt.xticks([1,2,3,4,5,6,7,8,9])
+			plt.yticks([1,2,3,4,5,6,7,8,9])
+			ax.tick_params(left=True, bottom=True, labelleft=True, labelbottom=True)
+			plt.grid()
+		plt.show()
+		plt.clf()
+		plt.cla()
+		plt.close()
+		
 	def load_graph(self, num_nodes, edges_percent):
 		"""
 		Loads a specific graph with n nodes and p edges percent
