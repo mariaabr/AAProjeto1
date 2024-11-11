@@ -69,10 +69,10 @@ class DominationSetCalc:
                 # return combination # on of the optimal solutions > TODO: if there are more than one optimal solution, what should we do?
 
         if solutions != []:
-            return 1, solutions, basicOperations, solutionsTested
+            return 1, solutions, len(solutions), basicOperations, solutionsTested
         else:
             # return "There are no domination sets of size k for graph G", basicOperations, solutionsTested # substitute for value 0
-            return 0, '-', basicOperations, solutionsTested
+            return 0, '-', 0, basicOperations, solutionsTested
     
     def verifyDomination(self, adjMatrix, combination):
         """
@@ -205,10 +205,9 @@ class DominationSetCalc:
         
         # logging.info(f'graph G with {len(nodes)} nodes has k = {k} with {edgesProb*100}% of the total number of vertices')
 
-        binary, solution, basicOperationsCombinations, solutionsTestedCombinations = self.getSolution(G, k)
+        binary, solution, solutionsFound, basicOperationsCombinations, solutionsTestedCombinations = self.getSolution(G, k)
         basicOperations += basicOperationsCombinations
         solutionsTested += solutionsTestedCombinations
-        solutionsFound = len(solution)
 
         # end = time.time() - start
 
