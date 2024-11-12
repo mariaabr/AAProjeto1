@@ -42,11 +42,11 @@ class Main:
         
         else:
 
-            startES = time.time() # calculate execution time
+            startES = time.time() # calculate execution time ES
             binaryES, solutionES, basicOperationsES, solutionsTestedES, solutionsFoundES = dominationCalc.exhaustiveSearch(G, k)
             endES = time.time() - startES
 
-            startGH = time.time() # calculate execution time  
+            startGH = time.time() # calculate execution time GH
             binaryGH, solutionGH, basicOperationsGH, solutionsTestedGH = dominationCalc.greedyHeuristic(G, nodes, k)
             endGH = time.time() - startGH
 
@@ -71,9 +71,6 @@ if __name__ == "__main__":
 
     graph_manager = GraphManager()
 
-    # numNodes = 13
-    # edgesProbability = 0.5
-
     numNodesES = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27)
     numNodesGH = (5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 17, 20, 23, 25, 27, 30, 40, 50, 75, 85, 100, 200, 400)
     edgesProbability = [0.125, 0.25, 0.5, 0.75] # max number of edges has probability 1
@@ -81,7 +78,7 @@ if __name__ == "__main__":
     show_graph = False # no need when we have a automatized main because we need to close the plot show so the program can continue
 
     correctAnswersGH = 0 # caluclate the number of greddy heuristic correct answers
-    totalNumberTests = 0 # total number of instances tested with different numbers of nodes and probabilities from the number of edges and the size k
+    totalNumberTests = 0 # total number of instances tested with different numbers of nodes and probabilities from the number of edges and size k
 
     resultsES = []
     resultsGH = []
@@ -182,8 +179,6 @@ if __name__ == "__main__":
     print("\nResults stored in dominatingSetExperimentalAnalysisGH.csv")
 
     # calculation of the precision of the greedy heuristic
-    # precision formula: number of correct answers / total number of instances tested >> calculate after many tries
+    # precision formula: number of correct answers / total number of instances tested >> calculated after many tries
     precisionGH = correctAnswersGH/totalNumberTests
     print("\nPrecision of the Greddy Heuristic:", precisionGH*100, "%")
-
-    

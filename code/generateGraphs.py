@@ -65,7 +65,6 @@ class GraphManager:
 		self.save_graph(G, edge_percent)
 
 		adj_matrix = nx.to_numpy_array(G, dtype = int)
-		# print('Adjacency Matrix:', adj_matrix)
 		with open (f"{self.GRAPH_DIRECTORY}AdjacencyMatrixGraph_{num_nodes}_percent_{int(edge_percent * 100)}.txt", 'w') as f:
 			f.write(str(adj_matrix))
 	

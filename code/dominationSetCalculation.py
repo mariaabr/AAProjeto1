@@ -6,17 +6,6 @@ import networkx as nx
 from matplotlib import colors as mcolors
 import itertools as it
 
-# DONE: write a first comment that explains what does each function
-# DONE: change function that calculates all possible combinations for a recursive one
-# DONE: calculate the number of basic operations, number of solutions/configurations, exec times for ES and GH
-# DONE: write an automate main that runs some exmaples with different numbers of nodes and % for the edges and the size of k
-# DONE: create a table of results
-# DONE: return values YES or NO as 1 or 0
-# DONE: store the table results in a csv file
-# DONE: for each number of nodes and % for the edges and the size of k, store the solutions found in a json file
-# DONE: precision of GH >> get solutions from ES and GH and compare, if the solutions are equal than GH is correct for that test
-# precision formula: number of correct answers / total number of instances tested >> calculate after many tries
-
 class DominationSetCalc:
     """
 	This class finds if there is a domination set of a given Graph object with size k,
@@ -35,7 +24,6 @@ class DominationSetCalc:
 
         basicOperations = 1 # get the adjacency matrix
         adjMatrix = nx.to_numpy_array(G, dtype = int)
-        # print('Adjacency Matrix:', adjMatrix)
 
         return adjMatrix, basicOperations
 
@@ -54,8 +42,6 @@ class DominationSetCalc:
 
         basicOperations += basicOperationsMatrix # count basic operations of adjacency matrix get
 
-        # combinations = list(it.combinations(nodes, k)) # search for all combinations of size k from a graph G
-
         combinations, basicOperationsCombinations = self.generateCombinations(0, [], nodes, k)
         basicOperations += basicOperationsCombinations # count basic operations of getting all possible sombinations of size k
 
@@ -66,12 +52,10 @@ class DominationSetCalc:
 
             if dominantState:
                 solutions.append(combination)
-                # return combination # on of the optimal solutions > TODO: if there are more than one optimal solution, what should we do?
 
         if solutions != []:
             return 1, solutions, len(solutions), basicOperations, solutionsTested
         else:
-            # return "There are no domination sets of size k for graph G", basicOperations, solutionsTested # substitute for value 0
             return 0, '-', 0, basicOperations, solutionsTested
     
     def verifyDomination(self, adjMatrix, combination):
@@ -114,7 +98,6 @@ class DominationSetCalc:
             combinations = []
 
         if len(combination) == k:
-            # if self.verifyDomination(adjMatrix, combination):
             combinations.append(combination)
             basicOperations += 1
             return
@@ -135,12 +118,8 @@ class DominationSetCalc:
         basicOperations = 0
         degrees = {}
 
-        # sums = np.sum(adjMatrix, axis=1) # sum the number of connections for each node
-        # degrees = {node: degree for node, degree in enumerate(sums)}
 
         for node, row in enumerate(adjMatrix):
-            # print("Node: ", node)
-            # print("Row: ", row)
             degrees[node] = int(sum(row))
             basicOperations += 1 + len(row) # add basic operations for each element in row
 
@@ -168,7 +147,7 @@ class DominationSetCalc:
         undominatedNodes = nodes - dominatedNodes
 
         coverageUndominatedNodes = {node: 0 for node in undominatedNodes}
-        basicOperations += len(undominatedNodes) # basic operation of atribution > TODO: esta conta??
+        basicOperations += len(undominatedNodes)
         
         for node in undominatedNodes:
             for i in undominatedNodes:
@@ -178,8 +157,6 @@ class DominationSetCalc:
 
         combination.append(max(coverageUndominatedNodes, key=coverageUndominatedNodes.get)) # add the new node with higher domination coverage
         basicOperations += 1
-
-        # newCombination = set(combination)
 
         return combination, basicOperations
 
@@ -191,27 +168,18 @@ class DominationSetCalc:
         Creates and verify all possible combinations of nodes that have size k.
 		"""
         
-        # DONE: calculate number of basic operations
+        # calculate number of basic operations
         basicOperations = 0
 
-        # DONE: calculate number of solutions / configurations tested
+        # calculate number of solutions / configurations tested
         solutionsTested = 0
         solutionsFound = 0
-
-        # start = time.time() # calculate execution time
-        
-        # nodes = list(G.nodes())
-        # k = round(len(nodes)*kProb) # k must be an integer not float >> o round passa de 1,625 para 2, é isso que se pretende?
         
         # logging.info(f'graph G with {len(nodes)} nodes has k = {k} with {edgesProb*100}% of the total number of vertices')
 
         binary, solution, solutionsFound, basicOperationsCombinations, solutionsTestedCombinations = self.getSolution(G, k)
         basicOperations += basicOperationsCombinations
         solutionsTested += solutionsTestedCombinations
-
-        # end = time.time() - start
-
-        # solution > str(solution) + f' are domination sets of size {k} for graph G'
 
         return binary, solution, basicOperations, solutionsTested, solutionsFound
 
@@ -230,24 +198,18 @@ class DominationSetCalc:
             the higher degree vertex but one that covers the last adjacent vertices so D becomes a domination set.
 		"""
 
-        # DONE: calculate number of basic operations
+        # calculate number of basic operations
         basicOperations = 0
 
-        # DONE: calculate number of solutions / configurations
+        # calculate number of solutions / configurations
         solutionsTested = 0
-
-        # start = time.time() # calculate execution time
         
         combination = set() # possible domination set
-
-        # nodes = set(G.nodes())
-        # k = round(len(nodes)*kProb)
 
         adjMatrix, basicOperationsMatrix = self.getAdjacencyMatrix(G)
         basicOperations += basicOperationsMatrix
 
         degrees, basicOperationsDegrees = self.calculateNodesDegree(adjMatrix)
-        # print("Nodes degrees: ", degrees)
         basicOperations += basicOperationsDegrees
 
         sortedDegrees = sorted(degrees.items(), key=lambda item: item[1], reverse=True)
@@ -278,7 +240,5 @@ class DominationSetCalc:
                 solution = 1, newCombination, basicOperations, solutionsTested
             else:
                 solution = 0, '-', basicOperations, solutionsTested
-
-        # end = time.time() - start
         
         return solution
