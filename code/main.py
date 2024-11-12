@@ -181,4 +181,4 @@ if __name__ == "__main__":
     # calculation of the precision of the greedy heuristic
     # precision formula: number of correct answers / total number of instances tested >> calculated after many tries
     precisionGH = correctAnswersGH/totalNumberTests
-    print("\nPrecision of the Greddy Heuristic:", precisionGH*100, "%")
+    print("\nPrecision of the Greedy Heuristic:", precisionGH*100, "%")
